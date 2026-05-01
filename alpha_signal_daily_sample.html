@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Signal Daily — Sample Report 2026-04-13</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0F172A;
+    --ink-soft: #475569;
+    --muted: #64748B;
+    --faint: #94A3B8;
+    --line: #E2E8F0;
+    --surface: #F8FAFC;
+    --surface-2: #EEF2FF;
+    --indigo: #6366F1;
+    --green: #16A34A;
+    --red: #DC2626;
+    --regime: #CA8A04;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #ffffff; color: var(--ink); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  .site-header { background: #ffffff; border-bottom: 1px solid var(--line); padding: 20px 0; }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .brand { display: flex; flex-direction: column; gap: 6px; }
+  .brand-logo { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; color: var(--ink); background: #ffffff; }
+  .brand-name { font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+  .tagline { color: var(--muted); font-size: 13px; max-width: 560px; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .sample-badge { background: var(--surface-2); color: var(--indigo); padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+  .date { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+  /* Sections */
+  main.container { padding-top: 28px; padding-bottom: 56px; }
+  section + section { margin-top: 24px; }
+
+  /* Regime banner */
+  .regime { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px 24px; display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; }
+  .regime-label-block { display: flex; flex-direction: column; gap: 4px; min-width: 160px; }
+  .regime-kicker { font-size: 11px; font-weight: 500; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
+  .regime-label-row { display: flex; align-items: baseline; gap: 10px; }
+  .regime-label { font-size: 22px; font-weight: 600; color: var(--regime); letter-spacing: -0.01em; }
+  .regime-conf { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .regime-narr { color: var(--ink-soft); font-size: 14px; line-height: 1.6; max-width: 640px; }
+  .regime-indicators { display: flex; gap: 24px; }
+  .ind + .ind { padding-left: 24px; border-left: 1px solid var(--line); }
+  .ind { text-align: left; }
+  .ind-label { font-size: 11px; font-weight: 500; color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; }
+  .ind-value { font-size: 20px; font-weight: 600; color: var(--ink); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  /* Panels */
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .panel { background: #ffffff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; }
+  .panel-head { padding: 16px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .panel-title { font-size: 13px; font-weight: 600; letter-spacing: 0; display: flex; align-items: center; gap: 8px; }
+  .panel.bull .panel-title { color: var(--green); }
+  .panel.bear .panel-title { color: var(--red); }
+  .panel-title::before { content: ''; width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .panel.bull .panel-title::before { background: var(--green); }
+  .panel.bear .panel-title::before { background: var(--red); }
+  .panel-count { font-size: 11px; color: var(--faint); }
+  .cards { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+  /* Card */
+  .card { padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: #ffffff; transition: background 0.12s ease; }
+  .card:hover { background: var(--surface); }
+  .card-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .ticker { font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .composite { font-size: 16px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .bar-bg { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; margin-bottom: 12px; }
+  .bar-fill { height: 100%; border-radius: 2px; }
+  .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin-bottom: 10px; }
+  .sig-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 0; }
+  .sig-label { font-size: 12px; font-weight: 500; color: var(--faint); text-transform: uppercase; letter-spacing: 0.04em; }
+  .sig-value { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .narrative { font-size: 13px; color: var(--muted); font-style: italic; line-height: 1.5; }
+
+  /* CTA */
+  .cta { background: #ffffff; border-top: 1px solid var(--line); padding: 56px 24px; text-align: center; margin-top: 24px; }
+  .cta h2 { margin: 0 0 8px; font-size: 24px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .cta p { margin: 0 0 24px; color: var(--muted); font-size: 14px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .cta-price { font-size: 14px; margin-bottom: 20px; display: flex; justify-content: center; align-items: baseline; gap: 10px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+  .price-old { color: var(--faint); text-decoration: line-through; }
+  .price-now { color: var(--ink); font-weight: 600; }
+  .price-tag { color: var(--indigo); font-size: 12px; }
+  .btn { display: inline-block; background: var(--ink); color: #ffffff; font-weight: 500; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; transition: background 0.12s ease; }
+  .btn:hover { background: #1E293B; }
+
+  /* Page footer */
+  .site-footer { background: var(--surface); border-top: 1px solid var(--line); padding: 32px 24px; }
+  .site-footer .container { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .site-footer p { margin: 0; color: var(--faint); font-size: 12px; line-height: 1.5; text-align: center; }
+
+  /* Mobile */
+  @media (max-width: 780px) {
+    main.container { padding-top: 20px; padding-bottom: 40px; }
+    .header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .header-right { align-self: stretch; justify-content: space-between; }
+    .regime { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+    .regime-indicators { justify-content: space-between; gap: 0; }
+    .ind + .ind { padding-left: 16px; }
+    .panels { grid-template-columns: 1fr; }
+    .sig-grid { grid-template-columns: 1fr; gap: 2px 0; }
+    .cta { padding: 40px 24px; }
+    .cta h2 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <div class="brand-mark">α</div>
+          <div class="brand-name">Alpha Signal Daily</div>
+        </div>
+        <div class="tagline">AI-extracted signals from earnings calls &amp; SEC filings — 125 S&amp;P 500 stocks, digested overnight and waiting in your inbox each morning.</div>
+      </div>
+      <div class="header-right">
+        <span class="sample-badge">Sample Report</span>
+        <span class="date">2026-04-13</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="regime">
+      <div class="regime-label-block">
+        <div class="regime-kicker">Macro Regime</div>
+        <div class="regime-label-row">
+          <div class="regime-label">Neutral</div>
+          <div class="regime-conf">Confidence 94.8%</div>
+        </div>
+      </div>
+      <div class="regime-narr">The economy remains in a neutral regime with high confidence, supported by modest growth momentum (0.49) and stable financial conditions (0.40), though the CFNAI&#x27;s slight contraction (-0.2) suggests underlying softness. With the Fed funds rate at 3.64% and credit stress indicators benign (0.34), monetary policy appears appropriately calibrated, though the muted growth reading warrants continued monitoring for signs of deterioration. The VIX at 17.83 indicates calm market conditions consistent with the neutral outlook.</div>
+      <div class="regime-indicators">
+        <div class="ind"><div class="ind-label">VIX</div><div class="ind-value">17.83</div></div>
+        <div class="ind"><div class="ind-label">Yield Curve</div><div class="ind-value">0.50%</div></div>
+        <div class="ind"><div class="ind-label">HY Spread</div><div class="ind-value">2.85%</div></div>
+      </div>
+    </section>
+
+    <section class="panels">
+      <div class="panel bull">
+        <div class="panel-head">
+          <div class="panel-title">Top 10 Bullish Signals</div>
+          <div class="panel-count">ranked by composite score</div>
+        </div>
+        <div class="cards">
+          
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">ORCL</div>
+        <div class="composite">0.81</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:80.7%;background:#16A34A;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#16A34A;">+0.90</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#16A34A;">+0.80</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.10</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#16A34A;">0.80</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#16A34A;">+0.50</span></div><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#16A34A;">0.60</span></div></div>
+      <div class="narrative">Confident forward guidance with positive tone and minimal risk language.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">LLY</div>
+        <div class="composite">0.76</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:75.7%;background:#16A34A;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#16A34A;">+0.80</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#16A34A;">0.80</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.20</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#16A34A;">+0.60</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#16A34A;">+0.60</span></div><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#0F172A;">0.50</span></div></div>
+      <div class="narrative">Strong beat expectations, positive sentiment, and active capital deployment.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">BSX</div>
+        <div class="composite">0.71</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:71.1%;background:#16A34A;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.10</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#16A34A;">+0.80</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#16A34A;">+0.70</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#16A34A;">0.70</span></div><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.40</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#16A34A;">+0.20</span></div></div>
+      <div class="narrative">Management tone reflects strong earnings beat expectations.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">GS</div>
+        <div class="composite">0.71</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:71.1%;background:#16A34A;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#16A34A;">+0.70</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#16A34A;">+0.70</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#16A34A;">0.80</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.20</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#16A34A;">+0.60</span></div><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.30</span></div></div>
+      <div class="narrative">Strong beat expectations, positive sentiment, and active capital deployment.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">NFLX</div>
+        <div class="composite">0.71</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:71.1%;background:#16A34A;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.10</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#16A34A;">+0.70</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#16A34A;">+0.50</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#16A34A;">+0.50</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#16A34A;">0.70</span></div><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.40</span></div></div>
+      <div class="narrative">Broadly positive across sentiment, tone, and risk — clean bullish read.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">NOC</div>
+        <div class="composite">0.71</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:71.1%;background:#16A34A;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#16A34A;">+0.70</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#16A34A;">+0.70</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.20</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#16A34A;">+0.50</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#16A34A;">0.70</span></div><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.40</span></div></div>
+      <div class="narrative">Management tone reflects strong earnings beat expectations.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">CAT</div>
+        <div class="composite">0.70</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:70.4%;background:#16A34A;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#16A34A;">+0.70</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#16A34A;">+0.70</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#16A34A;">0.75</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#16A34A;">+0.50</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.30</span></div><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.40</span></div></div>
+      <div class="narrative">Management tone reflects strong earnings beat expectations.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">SYK</div>
+        <div class="composite">0.70</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:69.6%;background:#16A34A;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#16A34A;">+0.80</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#16A34A;">+0.70</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#16A34A;">0.80</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.20</span></div><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.30</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#16A34A;">+0.30</span></div></div>
+      <div class="narrative">Heavy investment activity paired with constructive management tone.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">ISRG</div>
+        <div class="composite">0.69</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:68.6%;background:#16A34A;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#16A34A;">+0.80</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.10</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#16A34A;">0.80</span></div><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.20</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#16A34A;">+0.50</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#16A34A;">+0.40</span></div></div>
+      <div class="narrative">Broadly positive across sentiment, tone, and risk — clean bullish read.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">RTX</div>
+        <div class="composite">0.68</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:68.2%;background:#16A34A;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#16A34A;">+0.70</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.20</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#16A34A;">0.75</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#16A34A;">+0.50</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#16A34A;">+0.50</span></div><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.30</span></div></div>
+      <div class="narrative">Broadly positive across sentiment, tone, and risk — clean bullish read.</div>
+    </div>
+    
+        </div>
+      </div>
+
+      <div class="panel bear">
+        <div class="panel-head">
+          <div class="panel-title">Top 10 Bearish Signals</div>
+          <div class="panel-count">ranked by composite score</div>
+        </div>
+        <div class="cards">
+          
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">NKE</div>
+        <div class="composite">0.26</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:26.0%;background:#DC2626;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#DC2626;">-0.78</span></div><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.15</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#DC2626;">-0.57</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#DC2626;">0.78</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#DC2626;">-0.22</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#16A34A;">0.60</span></div></div>
+      <div class="narrative">Negative sentiment combined with weak guidance and elevated risk language.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">ZBH</div>
+        <div class="composite">0.29</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:29.3%;background:#DC2626;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.00</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#DC2626;">-0.40</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#DC2626;">0.40</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#DC2626;">0.60</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#DC2626;">-0.20</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#DC2626;">-0.20</span></div></div>
+      <div class="narrative">Rising risk language and weak tone suggest deteriorating outlook.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">TGT</div>
+        <div class="composite">0.31</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:31.4%;background:#DC2626;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.00</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#DC2626;">-0.40</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#DC2626;">0.30</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#DC2626;">-0.30</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.40</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#0F172A;">+0.00</span></div></div>
+      <div class="narrative">Weak guidance and negative earnings expectations weigh on outlook.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">ABT</div>
+        <div class="composite">0.33</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:32.5%;background:#DC2626;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.20</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#DC2626;">-0.50</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#DC2626;">0.70</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#DC2626;">0.40</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#DC2626;">-0.20</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#0F172A;">+0.00</span></div></div>
+      <div class="narrative">Negative sentiment combined with weak guidance and elevated risk language.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">NEM</div>
+        <div class="composite">0.35</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:35.0%;background:#DC2626;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.00</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#DC2626;">-0.20</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#DC2626;">0.40</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#0F172A;">-0.10</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#0F172A;">0.50</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#0F172A;">+0.00</span></div></div>
+      <div class="narrative">Weak guidance and negative earnings expectations weigh on outlook.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">CMCSA</div>
+        <div class="composite">0.35</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:35.0%;background:#DC2626;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.00</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#DC2626;">-0.20</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#DC2626;">0.40</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#0F172A;">-0.10</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#0F172A;">0.50</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#0F172A;">+0.00</span></div></div>
+      <div class="narrative">Weak guidance and negative earnings expectations weigh on outlook.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">GIS</div>
+        <div class="composite">0.36</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:35.8%;background:#DC2626;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.04</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#DC2626;">-0.22</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#DC2626;">0.40</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.40</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#DC2626;">-0.20</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#0F172A;">-0.08</span></div></div>
+      <div class="narrative">Missed beat expectations and muted management tone signal weakness.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">DE</div>
+        <div class="composite">0.36</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:36.4%;background:#DC2626;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.10</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#DC2626;">-0.20</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#DC2626;">0.40</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#DC2626;">-0.20</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#0F172A;">0.50</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#0F172A;">+0.00</span></div></div>
+      <div class="narrative">Missed beat expectations and muted management tone signal weakness.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">AAPL</div>
+        <div class="composite">0.36</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:36.4%;background:#DC2626;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.00</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#DC2626;">-0.20</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#DC2626;">0.40</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#16A34A;">0.40</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#0F172A;">-0.10</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#0F172A;">+0.00</span></div></div>
+      <div class="narrative">Missed beat expectations and muted management tone signal weakness.</div>
+    </div>
+    
+
+    <div class="card">
+      <div class="card-top">
+        <div class="ticker">F</div>
+        <div class="composite">0.36</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:36.5%;background:#DC2626;"></div></div>
+      <div class="sig-grid"><div class="sig-row"><span class="sig-label">Guidance</span><span class="sig-value" style="color:#DC2626;">0.05</span></div><div class="sig-row"><span class="sig-label">Tone</span><span class="sig-value" style="color:#0F172A;">0.42</span></div><div class="sig-row"><span class="sig-label">Sentiment</span><span class="sig-value" style="color:#0F172A;">-0.15</span></div><div class="sig-row"><span class="sig-label">Beat Prob.</span><span class="sig-value" style="color:#0F172A;">-0.15</span></div><div class="sig-row"><span class="sig-label">Risk</span><span class="sig-value" style="color:#0F172A;">0.45</span></div><div class="sig-row"><span class="sig-label">Capex</span><span class="sig-value" style="color:#0F172A;">-0.10</span></div></div>
+      <div class="narrative">Guidance (0.05) and tone (0.42) weigh on the bearish composite score.</div>
+    </div>
+    
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="cta">
+    <h2>Get this in your inbox every morning</h2>
+    <p>Signals extracted from the prior session's filings and earnings calls — in your inbox each morning before you open your portfolio.</p>
+    <div class="cta-price">
+      <span class="price-old">$79/month</span>
+      <span class="price-now">$49/month</span>
+      <span class="price-tag">· founding-member price</span>
+    </div>
+    <a class="btn" href="https://tally.so/r/A7WKNy" target="_blank" rel="noopener">Join the waitlist</a>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Signals derived from public SEC filings and earnings call transcripts via AI extraction.</p>
+      <p>Methodology validated over 21-month backtest. Past signal performance does not guarantee future results.</p>
+      <p>Signals reflect prior session data processed overnight. Same-day intraday signals are not provided.</p>
+      <p>Not investment advice. For research and educational purposes.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
